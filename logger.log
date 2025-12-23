@@ -1,0 +1,124 @@
+2025/11/23 12:48:44 [数据库错误 SQL Error]在操作用户注册创建时产生异常：Error 1146 (42S02): Table 'videohub.userdata' doesn't exist
+2025/11/24 13:06:34 [Redis启动失败-Redis start fail] 错误-Error：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/24 13:08:02 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/24 14:55:39 [Redis启动失败-Redis start fail] 错误-Error：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:30:15 [Redis启动失败-Redis start fail] 错误-Error：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:32:43 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:32:43 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:32:44 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:32:46 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:32:46 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:34:03 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:34:03 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:34:04 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:34:04 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:34:32 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:34:32 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:34:34 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:34:35 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:34:36 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:34:36 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:37:30 [Redis启动失败-Redis start fail] 错误-Error：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:39:22 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:40:40 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:43:57 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:43:58 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:12 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:12 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:12 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:25 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:26 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:26 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:26 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:48 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:48 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:48 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:50 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:47:51 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:48:28 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:48:28 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:48:28 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:48:32 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:48:32 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:49:19 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:49:19 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:49:19 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:49:36 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:49:36 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:49:37 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:49:37 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:52:17 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:52:42 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 15:52:48 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:01:53 [Redis操作]删除classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:15 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:15 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:29 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:29 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:29 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:32 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:34 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:35 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:38 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:38 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:39 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:43 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:44 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:45 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:47 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:47 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:49 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:02:59 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:01 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:01 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:02 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:02 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:02 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:02 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:02 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:03 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:03 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:05 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:06 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:06 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:07 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:16 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:17 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:17 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:17 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:18 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:03:29 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:06:18 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:06:19 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:10:11 [Redis操作]删除classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:11:15 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:11:15 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:16:12 [Redis操作] 获取视频数据时出现异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:16:12 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:22:39 [Redis启动失败-Redis start fail] 错误-Error：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:22:56 [Redis操作] 获取视频数据时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:22:57 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:23:06 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:24:50 [Redis操作] 获取视频数据时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:24:51 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:28:57 [Redis启动失败-Redis start fail] 错误-Error：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:29:34 [Redis操作] 获取视频数据时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:29:34 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:30:22 [Redis操作] 获取视频数据时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:30:22 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:30:39 [Redis操作]获取classdata时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:30:39 [Redis操作] 获取视频数据时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:30:39 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:30:48 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:30:50 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:30:51 [Redis操作] 获取视频数据时异常：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:30:52 [Redis报错] 在存储视频总数时出错：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:35:09 [Redis启动失败-Redis start fail] 错误-Error：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:36:51 [Redis启动失败-Redis start fail] 错误-Error：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:38:49 [Redis启动失败-Redis start fail] 错误-Error：dial tcp :0: connectex: The requested address is not valid in its context.
+2025/11/28 16:43:26 [Redis启动失败-Redis start fail] 错误-Error：NOAUTH Authentication required.
+2025/11/28 16:44:01 [Redis操作] 获取视频数据时异常：NOAUTH Authentication required.
+2025/11/28 16:44:01 [Redis报错] 在存储视频总数时出错：NOAUTH Authentication required.
+2025/11/28 16:45:13 [Redis启动失败-Redis start fail] 错误-Error：NOAUTH Authentication required.
+2025/11/28 16:46:21 [Redis操作] 获取视频数据时异常：NOAUTH Authentication required.
+2025/11/28 16:46:21 [Redis报错] 在存储视频总数时出错：NOAUTH Authentication required.
