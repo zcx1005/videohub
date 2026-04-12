@@ -51,32 +51,6 @@ func VideoWriteListCache(videoData []VideoModel.VideoRe) {
  * @Param: size (int)
  * @Return: VideoModel VideoRe
  */
-//func VideoGetListCache(page int, size int) []VideoModel.VideoRe {
-//	startId := (page * size) - size
-//	endId := page * size
-//	count := VideoGetCount() + 1000
-//
-//	res2, err := conn.ZRangeByScore(ctx, "videodata", &redis.ZRangeBy{
-//		Min: strconv.Itoa((count - endId)),
-//		Max: strconv.Itoa((count - startId - 1)),
-//	}).Result()
-//	if err != nil {
-//		LogUtils.Logger("[Redis操作] 获取视频数据时出现异常：" + err.Error())
-//	}
-//	var tempVideo []VideoModel.VideoRe
-//	countArray := len(res2) - 1
-//	// 倒序循环
-//	for i := countArray; i >= 0; i-- {
-//		v := res2[i]
-//		tempdata := VideoModel.VideoRe{}
-//		errd := json.Unmarshal([]byte(v), &tempdata)
-//		if errd != nil {
-//			LogUtils.Logger("[Redis操作] 获取视频数据时出现异常：" + err.Error())
-//		}
-//		tempVideo = append(tempVideo, tempdata)
-//	}
-//	return tempVideo
-//}
 func VideoGetListCache(page int, size int) []VideoModel.VideoRe {
 	start := (page - 1) * size
 	end := start + size - 1
