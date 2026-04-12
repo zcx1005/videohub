@@ -11,7 +11,7 @@
  Target Server Version : 50726
  File Encoding         : 65001
 
- Date: 16/11/2025 19:38:23
+ Date: 20/07/2025 15:00:00
 */
 
 SET NAMES utf8mb4;
@@ -25,8 +25,8 @@ CREATE TABLE `dashboard` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `re_code` int(11) NOT NULL DEFAULT 0,
     PRIMARY KEY (`id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4  COLLATE = utf8mb4_unicode_ci ROW_FORMAT = FIXED;
--- 引擎要改成InnoDB
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4  COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+
 -- ----------------------------
 -- Records of dashboard
 -- ----------------------------
@@ -47,7 +47,7 @@ CREATE TABLE `login_logs`(
     `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`) USING BTREE,
     INDEX `uid`(`uid`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '后台登录日志' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '后台登录日志' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of login_logs
@@ -65,7 +65,7 @@ CREATE TABLE `relation` (
     PRIMARY KEY (`id`) USING BTREE,
     INDEX `FK_relation_userdata` (`uid`) USING BTREE,
     INDEX `FK_relation_videodata` (`vid`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Fixed;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of relation
@@ -74,6 +74,7 @@ CREATE TABLE `relation` (
 -- ----------------------------
 -- Table structure for userdata
 -- ----------------------------
+DROP TABLE IF EXISTS `userdata`;
 CREATE TABLE `userdata`  (
      `uid` int(11) NOT NULL AUTO_INCREMENT COMMENT '用户ID',
      `account` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '账号',
@@ -87,7 +88,7 @@ CREATE TABLE `userdata`  (
      `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
      `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '变动时间',
      PRIMARY KEY (`uid`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 2 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '存放用户数据' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '存放用户数据' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of userdata
@@ -105,7 +106,7 @@ CREATE TABLE `vclass`  (
    `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP,
    `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
    PRIMARY KEY (`cid`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Table structure for videodata
@@ -119,12 +120,15 @@ CREATE TABLE `videodata`  (
       `vtime` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
       `cid` int(11) NULL DEFAULT 0,
       `isdelete` int(1) NULL DEFAULT 0,
+      `status` int(1) NULL DEFAULT 0 COMMENT '视频处理状态: 0=上传中, 1=处理中, 2=完成, 3=失败',
+      `resolution` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '原始分辨率',
       `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP,
       `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       PRIMARY KEY (`vid`) USING BTREE,
       INDEX `uid`(`uid`) USING BTREE,
-      INDEX `cid`(`cid`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 1000 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+      INDEX `cid`(`cid`) USING BTREE,
+      INDEX `status`(`status`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1000 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Table structure for picturedata
@@ -138,13 +142,40 @@ CREATE TABLE `picturedata` (
    `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
    `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
    PRIMARY KEY (`pid`) USING BTREE
-) ENGINE = MyISAM
+) ENGINE = InnoDB
   AUTO_INCREMENT = 1
   DEFAULT CHARSET = utf8mb4
   COLLATE = utf8mb4_unicode_ci
     COMMENT = '图片数据表';
 
+-- ----------------------------
+-- Table structure for chunk_uploads (分片上传任务表)
+-- ----------------------------
+DROP TABLE IF EXISTS `chunk_uploads`;
+CREATE TABLE `chunk_uploads` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `upload_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '上传任务ID',
+    `vid` int(11) NOT NULL COMMENT '关联的视频ID',
+    `uid` int(11) NOT NULL COMMENT '上传用户ID',
+    `filename` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '原始文件名',
+    `file_size` bigint(20) NOT NULL COMMENT '文件总大小',
+    `chunk_size` bigint(20) NOT NULL COMMENT '分片大小',
+    `chunk_count` int(11) NOT NULL COMMENT '分片总数',
+    `uploaded_chunks` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '' COMMENT '已上传的分片索引，逗号分隔',
+    `status` int(1) NOT NULL DEFAULT 0 COMMENT '状态: 0=上传中, 1=合并中, 2=完成, 3=失败',
+    `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`) USING BTREE,
+    UNIQUE INDEX `upload_id`(`upload_id`) USING BTREE,
+    INDEX `vid`(`vid`) USING BTREE,
+    INDEX `uid`(`uid`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '分片上传任务表' ROW_FORMAT = DYNAMIC;
 
-
+-- ----------------------------
+-- 如果是已有数据库，执行以下ALTER语句添加新字段
+-- ----------------------------
+-- ALTER TABLE `videodata` ADD COLUMN `status` int(1) NULL DEFAULT 0 COMMENT '视频处理状态: 0=上传中, 1=处理中, 2=完成, 3=失败' AFTER `isdelete`;
+-- ALTER TABLE `videodata` ADD COLUMN `resolution` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '原始分辨率' AFTER `status`;
+-- ALTER TABLE `videodata` ADD INDEX `status`(`status`) USING BTREE;
 
 SET FOREIGN_KEY_CHECKS = 1;

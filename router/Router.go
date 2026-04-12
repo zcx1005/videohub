@@ -3,7 +3,7 @@
  * @Author: Awaffer
  * @Date: 2025-09-20 18:50:21
  * @LastEditors: Awaffer
- * @LastEditTime: 2025-09-21 17:54:58
+ * @LastEditTime: 2025-07-20 下午 07:00
  */
 package router
 
@@ -12,14 +12,18 @@ import (
 	"github.com/spf13/viper"
 	"os"
 	"videohub/controllers/AdminController"
+	"videohub/controllers/ChunkController"
 	"videohub/controllers/ClassController"
 	"videohub/controllers/PhotoController"
 	"videohub/controllers/RelationController"
 	"videohub/controllers/UserController"
 	"videohub/controllers/VideoController"
+	"videohub/controllers/WatchController"
 	"videohub/middlewares/CorsMiddleware"
 	"videohub/middlewares/JwtMiddleware"
 	"videohub/middlewares/NoRouteMiddleware"
+	"videohub/services/VideoServices"
+	"videohub/services/VideoWorker"
 	"videohub/utils/LogUtils"
 	"videohub/utils/UploadUtils"
 )
@@ -56,6 +60,9 @@ func Router(router *gin.Engine) *gin.Engine {
 
 	router.Use(CorsMiddleware.Cors())
 
+	// 初始化视频处理 Worker
+	VideoWorker.InitWorkerPool(VideoServices.UpdateVideoStatus)
+
 	// 用户路由 - User Router
 	routerList1 := router.Group("/user")
 	{
@@ -83,7 +90,19 @@ func Router(router *gin.Engine) *gin.Engine {
 		routerList4.POST("/list", VideoController.GetVideoList)                //总视频控制器 - Center Video Controller
 		routerList4.POST("/class/list", VideoController.GetVideoClassList)     //视频类型控制器 - Video Class Controller
 		routerList4.POST("/search/list", VideoController.SearchVideoClassList) //视频搜索控制器 - Video Search Controller
-		routerList4.POST("/upload", VideoController.UploadVideo_StreamFile)    //视频上传 - Video Upload
+		routerList4.POST("/upload", VideoController.UploadVideo_StreamFile)    //视频上传 - Video Upload (旧版整体上传)
+	}
+
+	// 分片上传路由 - Chunk Upload Route
+	routerList4_chunk := router.Group("/chunk").Use(JwtMiddleware.JwtMiddleware())
+	{
+		routerList4_chunk.POST("/init", ChunkController.InitChunkUpload)       // 初始化分片上传
+		routerList4_chunk.POST("/upload", ChunkController.UploadChunk)         // 上传单个分片
+		routerList4_chunk.POST("/progress", ChunkController.GetUploadProgress) // 获取上传进度
+		routerList4_chunk.POST("/merge", ChunkController.MergeChunks)          // 合并分片并开始处理
+		routerList4_chunk.GET("/status", ChunkController.GetVideoStatus)       // 获取视频处理状态
+		routerList4_chunk.GET("/hls", ChunkController.GetHLSPlayInfo)          // 获取 HLS 播放信息
+		routerList4_chunk.GET("/queue", ChunkController.GetQueueStatus)        // 获取处理队列状态
 	}
 
 	// 用户收藏路由 - Relation Route
@@ -97,6 +116,13 @@ func Router(router *gin.Engine) *gin.Engine {
 		routerList5.POST("/is", RelationController.IsRelation)                       //检查用户是否已经收藏 - Check User Is Already Relation
 	}
 
+	// 视频观看路由 - Watch Route
+	routerList6 := router.Group("/watch").Use(JwtMiddleware.JwtMiddleware())
+	{
+		routerList6.POST("/find", WatchController.GetVideoDetail) // 获取视频详情 - Get Video Detail
+		routerList6.POST("/plus", WatchController.PlusVideoWatch) // 增加播放量 - Plus Video Watch Count
+	}
+
 	// 文件映射
 	routerList7 := router.Group("/file")
 	{
@@ -104,6 +130,7 @@ func Router(router *gin.Engine) *gin.Engine {
 		routerList7.Static("/video", UploadUtils.GetFilePath("video.saveFile"))   //映射视频文件夹 - Map video folder
 		routerList7.Static("/cover", UploadUtils.GetFilePath("video.coverFile"))  //映射视频封面文件夹 - Map video cover folder
 		routerList7.Static("/photo", UploadUtils.GetFilePath("photo.file"))       //映射图片文件夹 - Map photo folder
+		routerList7.Static("/hls", UploadUtils.GetFilePath("video.hlsFile"))      //映射HLS文件夹 - Map HLS folder
 	}
 
 	// 后台路由

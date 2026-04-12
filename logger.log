@@ -122,3 +122,6 @@
 2025/11/28 16:45:13 [Redis启动失败-Redis start fail] 错误-Error：NOAUTH Authentication required.
 2025/11/28 16:46:21 [Redis操作] 获取视频数据时异常：NOAUTH Authentication required.
 2025/11/28 16:46:21 [Redis报错] 在存储视频总数时出错：NOAUTH Authentication required.
+2026/04/12 15:37:56 [VideoWorker] 启动 2 个视频处理 Worker
+2026/04/12 15:43:44 [VideoWorker] 启动 2 个视频处理 Worker
+2026/04/12 15:51:43 [VideoWorker] 启动 2 个视频处理 Worker

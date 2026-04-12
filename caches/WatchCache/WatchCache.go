@@ -28,12 +28,19 @@ var ctx = context.Background()
  * @Return: canWatch (bool) - true表示可以计数，false表示已在冷却中
  */
 func CheckWatchLimit(uid int, vid int) bool {
+	// 如果 Redis 客户端未初始化，直接允许计数
+	if conn == nil {
+		LogUtils.Logger("[Redis操作] Redis客户端未初始化，跳过防刷检查")
+		return true
+	}
+	
 	key := fmt.Sprintf("watch:limit:%d:%d", uid, vid)
 	// 使用 SetNX 原子操作：如果key不存在则设置成功返回true，存在则返回false
 	result, err := conn.SetNX(ctx, key, 1, 5*time.Minute).Result()
 	if err != nil {
-		LogUtils.Logger("[Redis操作] 检查播放量限制时异常：" + err.Error())
-		return false
+		// Redis 出错时，为了不影响正常功能，允许计数
+		LogUtils.Logger("[Redis操作] 检查播放量限制时异常（允许计数）：" + err.Error())
+		return true
 	}
 	return result
 }

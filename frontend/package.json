@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "axios": "^0.27.2",
+    "hls.js": "^1.6.15",
     "pinia": "^2.0.14",
     "vue": "^3.2.25",
     "vue-axios": "^3.4.1",

@@ -34,6 +34,8 @@ files:
     saveFile: "F:/videohub_data/Save/" #视频存储位置 - Video Storage Location
     tempFile: "F:/videohub_data/GoTest/" #视频临时存储位置 - Temporary Video Storage Location
     coverFile: "F:/videohub_data/GoTest/" #视频封面存储位置 - Video Cover Storage Location
+    chunkFile: "F:/videohub_data/Chunks/" #分片上传临时目录 - Chunk Upload Temp Directory
+    hlsFile: "F:/videohub_data/HLS/" #HLS切片存储目录 - HLS Segment Storage Directory
   waste: #回收站 - Recycle bin
     file: "F:/videohub_data/Rubbish/"
   photo: #图片文件夹 - Photo Path

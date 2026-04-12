@@ -29,7 +29,7 @@ export function get(url, params = {}) {
         axios
             .get(url, { params })
             .then((response) => {
-                resolve(response)
+                resolve(response.data)
             })
             .catch((err) => {
                 reject(err)
@@ -56,6 +56,30 @@ export function upload(url, data) {
             .post(url, data, {
                 headers: {
                     'Content-Type': 'multipart/form-data'
+                }
+            })
+            .then((response) => {
+                resolve(response.data)
+            })
+            .catch((err) => {
+                reject(err)
+            })
+    })
+}
+
+// 封装分片上传请求（带进度回调）
+export function uploadChunk(url, data, onProgress) {
+    return new Promise((resolve, reject) => {
+        axios
+            .post(url, data, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                },
+                onUploadProgress: (progressEvent) => {
+                    if (onProgress && progressEvent.total) {
+                        const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total)
+                        onProgress(percent)
+                    }
                 }
             })
             .then((response) => {
